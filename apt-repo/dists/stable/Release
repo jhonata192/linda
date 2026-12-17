@@ -1,0 +1,24 @@
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Thu, 17 Dec 2026 16:19:21 +0000
+Label: Linda
+Origin: ohackercego
+Suite: stable
+MD5Sum:
+ 4986bb46c8b1c8654506a3de78184d8d             1014 Release
+ 121a2627b766e2b8137e2d69b1925f3e             3881 main/binary-amd64/Packages
+ fd2b9d208cad8ac799c9f001e19f3c63             1834 main/binary-amd64/Packages.gz
+SHA1:
+ fc795112cd2e43948e28b93362c3908be647617e             1014 Release
+ 5877660bd6405b6bee1dd2de33d4817a414e19e7             3881 main/binary-amd64/Packages
+ acafda627c69bff766905f2d135572d74ae95465             1834 main/binary-amd64/Packages.gz
+SHA256:
+ 43a1e9e12db9f904465261ce753db6e154bae894051e10c6df443c594ee8cd48             1014 Release
+ 91c41354c5032b1f271a2f58c8ed51998a65bea74658de2b92a8e6d570fd18a1             3881 main/binary-amd64/Packages
+ 141c076297b6f512744d6c3778c725b9f892b9b6f54260c1b89230665babba38             1834 main/binary-amd64/Packages.gz
+SHA512:
+ d16323f4fba19a35dfa7603cc55fe8a1acd85678d8cb5f635f859b51d68e957a794b78d7af9447ac7a99167a29ceb0bfaacaa249ed4992830f42848ef0074bf8             1014 Release
+ a506429397c973a5802c4097d8b4a776f477e1814dc4cc0ac798019c0cd982c40409c8e323df65dfcbbdd85c6ea48acc6f04bd5bec2b8d6d65c76a81e25afbdd             3881 main/binary-amd64/Packages
+ 13ff70245eae1ad3756a95335ec41993d967474ac7ce7a5db60681afe12097a7d9de279fd48da1fc764e19784b637e38b69a37f7d33aaf0b8568e1610e98a2ba             1834 main/binary-amd64/Packages.gz
+Date: Thu, 17 Dec 2026 16:19:21 +0000
