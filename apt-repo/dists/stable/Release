@@ -1,24 +1,19 @@
-Architectures: amd64
+Architectures: amd64 i386 arm64
 Codename: stable
 Components: main
-Date: Thu, 17 Dec 2026 16:19:21 +0000
+Date: Fri, 18 Dec 2026 22:02:31 +0000
 Label: Linda
 Origin: ohackercego
 Suite: stable
 MD5Sum:
- 4986bb46c8b1c8654506a3de78184d8d             1014 Release
- 121a2627b766e2b8137e2d69b1925f3e             3881 main/binary-amd64/Packages
- fd2b9d208cad8ac799c9f001e19f3c63             1834 main/binary-amd64/Packages.gz
+ eeb2467e9a9bfef9728d035d12f7b633             4282 main/binary-amd64/Packages
+ 5e035adcc7b87cf86b5c9bf8f7cb654f             1897 main/binary-amd64/Packages.gz
 SHA1:
- fc795112cd2e43948e28b93362c3908be647617e             1014 Release
- 5877660bd6405b6bee1dd2de33d4817a414e19e7             3881 main/binary-amd64/Packages
- acafda627c69bff766905f2d135572d74ae95465             1834 main/binary-amd64/Packages.gz
+ db117cddef9f0fd124dbf2df5682de132b1e66a9             4282 main/binary-amd64/Packages
+ 5022e40bd50230195e58db110ebc24b70b0c248b             1897 main/binary-amd64/Packages.gz
 SHA256:
- 43a1e9e12db9f904465261ce753db6e154bae894051e10c6df443c594ee8cd48             1014 Release
- 91c41354c5032b1f271a2f58c8ed51998a65bea74658de2b92a8e6d570fd18a1             3881 main/binary-amd64/Packages
- 141c076297b6f512744d6c3778c725b9f892b9b6f54260c1b89230665babba38             1834 main/binary-amd64/Packages.gz
+ 8b8be36b39d7455312ea8ddff500bada99d6300871593dd87402e170b3c8535a             4282 main/binary-amd64/Packages
+ f4913fab4471938c328180c11773d1bee2a8f175d05c2959c13788cc65676a78             1897 main/binary-amd64/Packages.gz
 SHA512:
- d16323f4fba19a35dfa7603cc55fe8a1acd85678d8cb5f635f859b51d68e957a794b78d7af9447ac7a99167a29ceb0bfaacaa249ed4992830f42848ef0074bf8             1014 Release
- a506429397c973a5802c4097d8b4a776f477e1814dc4cc0ac798019c0cd982c40409c8e323df65dfcbbdd85c6ea48acc6f04bd5bec2b8d6d65c76a81e25afbdd             3881 main/binary-amd64/Packages
- 13ff70245eae1ad3756a95335ec41993d967474ac7ce7a5db60681afe12097a7d9de279fd48da1fc764e19784b637e38b69a37f7d33aaf0b8568e1610e98a2ba             1834 main/binary-amd64/Packages.gz
-Date: Thu, 17 Dec 2026 16:19:21 +0000
+ 156aec7a295b29c458f6b00266667c5b73d2ce194329119e63b4e818f0ea975ea276a845bbc200d1530fa108299166146193549f3691b368ff0db043d3970619             4282 main/binary-amd64/Packages
+ 63c86b7157845650f3c0598ac0fdc34cc90ab992b9600d63dc8293a8b3c03b3bc4e838b451384a239e123138857c7b512708053481e8731b05821662507373f0             1897 main/binary-amd64/Packages.gz
