@@ -1,0 +1,20 @@
+Origin: ohackercego
+Label: Linda
+Suite: noble
+Codename: noble
+Architectures: amd64
+Components: main
+Description: Linda packages
+Date: Sat, 19 Dec 2026 11:38:36 GMT
+MD5Sum:
+ 3d81557bc06b6d46e86ddc324ef66ff1             3965 main/binary-amd64/Packages
+ f74e967d5343ef2133fe55222eba88f8             1764 main/binary-amd64/Packages.gz
+SHA1:
+ 386429c1df2f66294f836076a46e78fbad9863a8             3965 main/binary-amd64/Packages
+ a9d76a73c26d5db284b35d7b89909cd4ef1fcc8c             1764 main/binary-amd64/Packages.gz
+SHA256:
+ e3d5b354ef87c69f004d3569892f91d042d4bf224b50a5d352cd6c15980cd15b             3965 main/binary-amd64/Packages
+ 3a2566b64a0e2719562d8a8693aabbb45b6243730eabb6acb54c08b0df3678c7             1764 main/binary-amd64/Packages.gz
+SHA512:
+ fd299cecacae484bb613d95c545fe76f9eeac5b069cf811cc57a5328d72ba195908b808947f93569344abf9465f23b8bee392bf2aa7aaf96add468a312e3a747             3965 main/binary-amd64/Packages
+ 681e999786b61d180adaa843d24ed5472ecd76575235a485e67fd032167be84620bed37c2093364d78482235202d400e0229b3a3f6aee18e56285dd34905a62a             1764 main/binary-amd64/Packages.gz

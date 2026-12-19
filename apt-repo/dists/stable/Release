@@ -1,19 +1,28 @@
-Architectures: amd64 i386 arm64
-Codename: stable
-Components: main
-Date: Fri, 18 Dec 2026 22:02:31 +0000
-Label: Linda
 Origin: ohackercego
+Label: Linda
 Suite: stable
+Codename: stable
+Architectures: amd64 arm64
+Components: main
+Description: Linda packages
+Date: Sat, 19 Dec 2026 11:38:36 GMT
 MD5Sum:
- eeb2467e9a9bfef9728d035d12f7b633             4282 main/binary-amd64/Packages
- 5e035adcc7b87cf86b5c9bf8f7cb654f             1897 main/binary-amd64/Packages.gz
+ 818b40eaaf21caf5b64bed02c30f1d92             3880 main/binary-amd64/Packages
+ b689fd464cba4651f3577799f82cc5b2             1730 main/binary-amd64/Packages.gz
+ b82f93a4836a24b268c54e308f3e6ebe             2886 main/binary-arm64/Packages
+ 088f2ab030c50791280cccfde52e75eb             1334 main/binary-arm64/Packages.gz
 SHA1:
- db117cddef9f0fd124dbf2df5682de132b1e66a9             4282 main/binary-amd64/Packages
- 5022e40bd50230195e58db110ebc24b70b0c248b             1897 main/binary-amd64/Packages.gz
+ 392902cc40f95f73971fe16186ef4e9a496f4148             3880 main/binary-amd64/Packages
+ 4b763d2e0acde91271fa6f60ad6aa5c564ef412f             1730 main/binary-amd64/Packages.gz
+ 519bd0a18dd3f39820406cbf765df051044da749             2886 main/binary-arm64/Packages
+ a8a78db11dd909daadbda2d12106b6b5f6904af2             1334 main/binary-arm64/Packages.gz
 SHA256:
- 8b8be36b39d7455312ea8ddff500bada99d6300871593dd87402e170b3c8535a             4282 main/binary-amd64/Packages
- f4913fab4471938c328180c11773d1bee2a8f175d05c2959c13788cc65676a78             1897 main/binary-amd64/Packages.gz
+ 84a850af5cf5fcf04d027d474d7bd79f9e0c7705dcd5be5c699384c5a53e9e35             3880 main/binary-amd64/Packages
+ 04d9568ce222217cc16d61c47acea413f542866c556eb5e7e0db5c9797c07f7b             1730 main/binary-amd64/Packages.gz
+ 57e475efe81a83ce8d6e626975463eb5b9f9547f25d907af7ecfeae7b1bcda09             2886 main/binary-arm64/Packages
+ 7e8a4a0a13071ecd323f766ffe46279a64ce5d6192c8308abc6fe7b40bba2822             1334 main/binary-arm64/Packages.gz
 SHA512:
- 156aec7a295b29c458f6b00266667c5b73d2ce194329119e63b4e818f0ea975ea276a845bbc200d1530fa108299166146193549f3691b368ff0db043d3970619             4282 main/binary-amd64/Packages
- 63c86b7157845650f3c0598ac0fdc34cc90ab992b9600d63dc8293a8b3c03b3bc4e838b451384a239e123138857c7b512708053481e8731b05821662507373f0             1897 main/binary-amd64/Packages.gz
+ 90d0007c2de5c511e113fd012afdee7f729d3548b0add3c18305fc2f5a809e020ea997bafc804404f0baeba12a6c20d1410116a9cfa7f7303c9965863979bd68             3880 main/binary-amd64/Packages
+ 8b32c0948d2c34d72674e16b656364a30e26d8335e9336efc88b95e9d6319e1a37ffa36b5639963dd2a10187004dc736f78f3d4789b5ea9c7ffc38079a081031             1730 main/binary-amd64/Packages.gz
+ da194cb9e03e95d4bf27adf3be24b37b4141d20369c10e81c0f26b019d23eddff0f48023cae949a043816de13ca73f4242845bc345077b8d9c7f90bf3b67ddca             2886 main/binary-arm64/Packages
+ 45630df2c4c81163ea4800acbfee38ed9bc153b17036b1e34e882fa9886d59383f2a6f60d13145f65edd6956f3b8c964034d0a5e2ac33e6657314f0d264814e4             1334 main/binary-arm64/Packages.gz

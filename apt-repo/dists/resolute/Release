@@ -1,0 +1,20 @@
+Origin: ohackercego
+Label: Linda
+Suite: resolute
+Codename: resolute
+Architectures: amd64
+Components: main
+Description: Linda packages
+Date: Sat, 19 Dec 2026 11:38:36 GMT
+MD5Sum:
+ d90ea4354c6f00fd6daf77f6d32c9e7b             3925 main/binary-amd64/Packages
+ 6401882c571850dfa0c370d903427c5b             1747 main/binary-amd64/Packages.gz
+SHA1:
+ d236470e21edb5afaf686ee089344d2f3fee91bd             3925 main/binary-amd64/Packages
+ f1b120239b1804f4a3b4467fb96469d8e962dfc0             1747 main/binary-amd64/Packages.gz
+SHA256:
+ 6b49e2a51c0c270a997f42b10ad521bd671c18c1c6b555bd5dc86281202e392c             3925 main/binary-amd64/Packages
+ d5714abf44775d72cf1a7a90aeb7befc3f3d7c4cdb34e30267a9698cb70b6f14             1747 main/binary-amd64/Packages.gz
+SHA512:
+ b1bf5c9182424bf43fffdf54038e12fdd62a83a6470265faf959db9c5e7dba9cdeabcdd0b58d2f22beaf25f66e8c627634a228eb7d2825dff9e333db2be60f32             3925 main/binary-amd64/Packages
+ 5650cee1cae2a448f69af02a759c58dcc5b2b246650c94071d080263550f9d66c071511e981962ac16b9a4bdcab5ae561f5e27424077ee5c09afaeaaac29e8d8             1747 main/binary-amd64/Packages.gz

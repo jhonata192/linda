@@ -1,0 +1,46 @@
+Package: aurora-social
+Version: 2026.12.18.0
+Architecture: amd64
+Depends: python3-wxgtk4.0, python3-numpy, python3-pil, python3-yaml, python3-requests, python3-cryptography, python3-opencv, python3-qrcode, python3-serial, python3-markdown, python3-regex, python3-schedule, python3-pytest, python3-pyzipper, python3-segno, python3-soundfile, python3-sounddevice, python3-soundcard, python3-emoji, speech-dispatcher, speech-dispatcher-espeak-ng
+Filename: https://github.com/ohackercego/linda/releases/download/linda/aurora-social_2026.12.18.0_amd64.deb
+Size: 176897804
+MD5sum: b9ba8e6ea5a3f7a78c743b240f9d6679
+SHA256: 0559f9c46fa1c26e9d94fa2dca1092d0bec6dbcafeefb9530d69d18410e9dde5
+Section: net
+Priority: optional
+Description: Cliente de conversa multiprovedor acessível para Linux
+ Aurora Social reúne WhatsApp, Telegram, Signal e Discord numa janela só,
+ feita para quem usa leitor de tela (NVDA/JAWS no Windows, speech-dispatcher
+ no Linux).
+
+Package: linda
+Version: 2026.3.1+git20261219111341.0000000-1
+Architecture: amd64
+Maintainer: Linda contributors <https://github.com/getlinda/linda>
+Installed-Size: 196336
+Depends: python3 (>= 3.13), python3-configobj, python3-cryptography, python3-cffi, python3-gi, gir1.2-atspi-2.0, gir1.2-gtk-3.0, python3-louis, python3-markdown, python3-nh3, python3-pyphen, python3-regex, python3-requests, python3-schedule, python3-serial, python3-xlib, python3-numpy, python3-pil, python3-yaml, python3-six, linda-python (>= 4.3.2), liblouis-data, unicode-cldr-core, libespeak-ng1, espeak-ng-data, libicu74, libatspi2.0-0t64, libc6,libgcc-s1,libpipewire-0.3-0t64,libstdc++6
+Recommends: linda-keyd, python3-brlapi, python3-pywayland
+Section: accessibility
+Priority: optional
+Homepage: https://github.com/getlinda/linda
+Filename: pool/main/l/linda/linda_ubuntu24_amd64.deb
+Size: 29312984
+MD5sum: 287178c57f363a39a6563259aa4b8fa4
+SHA256: 4d1f3d35bc0195b663ccf2dde35fa17d76472c129b8c45db3e9186bc6b658c73
+Description: Linux screen reader based on NVDA. Linda reads the Linux desktop with speech and braille.
+
+Package: linda-python
+Version: 4.3.2-1
+Architecture: amd64
+Maintainer: Linda contributors <https://github.com/getlinda/linda>
+Installed-Size: 434072
+Depends: python3 (>= 3.13), python3-numpy, python3-pil, python3-six, libapparmor1,libasound2t64,libasyncns0,libatk-bridge2.0-0t64,libatk1.0-0t64,libatspi2.0-0t64,libblkid1,libbrotli1,libbsd0,libbz2-1.0,libc6,libcairo-gobject2,libcairo2,libcap2,libdatrie1,libdbus-1-3,libdecor-0-0,libdeflate0,libdrm2,libdw1t64,libegl1,libelf1t64,libepoxy0,libexpat1,libffi8,libflac12t64,libfontconfig1,libfreetype6,libfribidi0,libgbm1,libgcc-s1,libgcrypt20,libgdk-pixbuf-2.0-0,libgl1,libglib2.0-0t64,libglvnd0,libglx0,libgpg-error0,libgraphite2-3,libgstreamer-plugins-base1.0-0,libgstreamer1.0-0,libgtk-3-0t64,libharfbuzz0b,libice6,libjbig0,libjpeg-turbo8,liblerc4,liblz4-1,liblzma5,libmd0,libmount1,libmp3lame0,libmpg123-0t64,libnotify4,libogg0,libopus0,liborc-0.4-0t64,libpango-1.0-0,libpangocairo-1.0-0,libpangoft2-1.0-0,libpcre2-32-0,libpcre2-8-0,libpixman-1-0,libpng16-16t64,libpulse0,libsamplerate0,libsdl2-2.0-0,libselinux1,libsharpyuv0,libsm6,libsndfile1,libstdc++6,libsystemd0,libthai0,libtiff6,libunwind8,libuuid1,libvorbis0a,libvorbisenc2,libwayland-client0,libwayland-cursor0,libwayland-egl1,libwebp7,libwebpdemux2,libx11-6,libx11-xcb1,libxau6,libxcb-render0,libxcb-shm0,libxcb1,libxcomposite1,libxcursor1,libxdamage1,libxdmcp6,libxext6,libxfixes3,libxi6,libxinerama1,libxkbcommon0,libxrandr2,libxrender1,libxss1,libxtst6,libxxf86vm1,libzstd1,zlib1g
+Recommends
+Section: accessibility
+Priority: optional
+Homepage: https://github.com/getlinda/linda
+Filename: pool/main/l/linda/linda-python_ubuntu24_amd64.deb
+Size: 95433306
+MD5sum: 129a26f7a91a9b844e92b44858b282ff
+SHA256: d4c85e99b0ea4112c04a6a5a8e4b7085c6b367ab5ba94ecc8d6720246be7223d
+Description: Private Python modules for the Linda screen reader (wxPython 4.3.2, detect-secrets)
