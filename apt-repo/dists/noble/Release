@@ -5,16 +5,16 @@ Codename: noble
 Architectures: amd64
 Components: main
 Description: Linda packages
-Date: Sat, 19 Dec 2026 11:38:36 GMT
+Date: Sat, 19 Dec 2026 12:29:58 GMT
 MD5Sum:
- 3d81557bc06b6d46e86ddc324ef66ff1             3965 main/binary-amd64/Packages
- f74e967d5343ef2133fe55222eba88f8             1764 main/binary-amd64/Packages.gz
+ 7c145ddcbd3a406080b7972b5ecc1012             4059 main/binary-amd64/Packages
+ cb4e9a9d5757e71ea2d613909bab9302             1756 main/binary-amd64/Packages.gz
 SHA1:
- 386429c1df2f66294f836076a46e78fbad9863a8             3965 main/binary-amd64/Packages
- a9d76a73c26d5db284b35d7b89909cd4ef1fcc8c             1764 main/binary-amd64/Packages.gz
+ eb0592254bf59592964c6a6d8baa928646e3f63e             4059 main/binary-amd64/Packages
+ 9bb4ddd32f5e00d6f6b657a91c23df99396a1d6f             1756 main/binary-amd64/Packages.gz
 SHA256:
- e3d5b354ef87c69f004d3569892f91d042d4bf224b50a5d352cd6c15980cd15b             3965 main/binary-amd64/Packages
- 3a2566b64a0e2719562d8a8693aabbb45b6243730eabb6acb54c08b0df3678c7             1764 main/binary-amd64/Packages.gz
+ 3f872fe849b559d7d0ab44c22bb84b0bd88904a18c03aa3d6fcc30e39e177848             4059 main/binary-amd64/Packages
+ e08da16ff8dd8d497f125c57f333a285aa0c4c71d00b5ccb998e6fbd5f6ed59d             1756 main/binary-amd64/Packages.gz
 SHA512:
- fd299cecacae484bb613d95c545fe76f9eeac5b069cf811cc57a5328d72ba195908b808947f93569344abf9465f23b8bee392bf2aa7aaf96add468a312e3a747             3965 main/binary-amd64/Packages
- 681e999786b61d180adaa843d24ed5472ecd76575235a485e67fd032167be84620bed37c2093364d78482235202d400e0229b3a3f6aee18e56285dd34905a62a             1764 main/binary-amd64/Packages.gz
+ 83f22d72d56f0bffbd82b57968b11375084ce7903aaf41b51ce515227197c0011c82899bf627841c0e54144a6e8d3398f80b9413a26c54efdf96ec6942a4a83c             4059 main/binary-amd64/Packages
+ 09f08e5a471ce9407c2ca9c6e34661b71ae9c4b78e930e756be2418e53dec4822542edd17c2995275f1eacd7712dc9aa52953445bb72d188ff1fbbea5d72281c             1756 main/binary-amd64/Packages.gz
