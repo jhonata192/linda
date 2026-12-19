@@ -14,11 +14,11 @@ Description: Cliente de conversa multiprovedor acessível para Linux
  no Linux).
 
 Package: linda
-Version: 2026.3.1+git20261219111341.0000000-1
+Version: 2026.3.1+git20261219121648.0000000-1
 Architecture: amd64
 Maintainer: Linda contributors <https://github.com/getlinda/linda>
-Installed-Size: 29314942
-Depends: python3 (>= 3.13), python3-configobj, python3-cryptography, python3-cffi, python3-gi, gir1.2-atspi-2.0, gir1.2-gtk-3.0, python3-louis, python3-markdown, python3-nh3, python3-pyphen, python3-regex, python3-requests, python3-schedule, python3-serial, python3-xlib, python3-numpy, python3-pil, python3-yaml, python3-six, linda-python (>= 4.3.2), liblouis-data, unicode-cldr-core, libespeak-ng1, espeak-ng-data, libicu74, libatspi2.0-0t64, libc6,libgcc-s1,libpipewire-0.3-0t64,libstdc++6
+Installed-Size: 196336
+Depends: linda-python (>= 4.3.2), liblouis-data, unicode-cldr-core, libespeak-ng1, espeak-ng-data, libicu74, libatspi2.0-0t64, libc6,libgcc-s1,libpipewire-0.3-0t64,libstdc++6
 Recommends: linda-keyd, python3-brlapi, python3-pywayland
 Section: accessibility
 Priority: optional

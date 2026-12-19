@@ -5,16 +5,16 @@ Codename: resolute
 Architectures: amd64
 Components: main
 Description: Linda packages
-Date: Sat, 19 Dec 2026 12:29:58 GMT
+Date: Sat, 19 Dec 2026 12:34:49 GMT
 MD5Sum:
  c7b1fc42d99148a8fe25ba91907f83cc             3929 main/binary-amd64/Packages
- 2336232575a952a6482bed28895759e3             1742 main/binary-amd64/Packages.gz
+ 2fcd6cfcd814f9339c077e35cd0ff38e             1742 main/binary-amd64/Packages.gz
 SHA1:
  caf760daa9d992aa836e8f147a83b92245377b48             3929 main/binary-amd64/Packages
- 6b6232e19210672230820908826e54d60313e438             1742 main/binary-amd64/Packages.gz
+ 243126b7b5629817121677f13f4532fb309a8982             1742 main/binary-amd64/Packages.gz
 SHA256:
  bfc381c905c60a787e457660d48f12a3b006529b7a753ac87f797a48ceb2ee98             3929 main/binary-amd64/Packages
- 38a1d59228d8c08fc00392444753633a2855afd952129cc580c5d079d99b9176             1742 main/binary-amd64/Packages.gz
+ 91baebe88ce89475579ac71680baedce1c2cce9a5b9f06a11a1538ddd63d83cf             1742 main/binary-amd64/Packages.gz
 SHA512:
  dd272d07d27f4610863aacde8a8ebd386423315819ad1623563a0ce3776f4e7fbf5cc3c41d7dfd0a2da437ca383a522ef6a7c717b936811331dbefb93cdc59c9             3929 main/binary-amd64/Packages
- 84a6294a519a03b89badbc34cdceaeb609a20baf8e716bf6c60d953fd61dc3752dc02cbb9f27cac219ac2a101f2609e8993032e4c2995a24a3f576b097776948             1742 main/binary-amd64/Packages.gz
+ 038854c81b8bc60079b2ee7c98a20613970ed4711dbb744678fd96c0983c3de060e35fac44d104bcf60d846ab3fd3d2a0a5b76caf6c05cdbe7ab18b4841210cd             1742 main/binary-amd64/Packages.gz
