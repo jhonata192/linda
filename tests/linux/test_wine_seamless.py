@@ -513,6 +513,7 @@ class SeamlessApps:
 	sentinel_64: Path
 	sentinel_32: Path
 	bundled_64_dir: Path
+	bundled_32_dir: Path
 
 
 def _ensureSourceOnPath() -> None:
@@ -619,12 +620,15 @@ def seamlessApps(tmp_path_factory: pytest.TempPathFactory) -> SeamlessApps:
 	_compilePe("x86_64-w64-mingw32-gcc", sentinelC, sentinel_64, ["-m64", "-municode", *ld64, "-luser32"])
 	_compilePe("i686-w64-mingw32-gcc", sentinelC, sentinel_32, ["-m32", "-municode", *ld32, "-luser32"])
 
-	# Build an app-bundled directory simulating an app that ships its own nvdaControllerClient64.dll
-	# without modifying the Wine prefix.
+	# Simulate apps shipping their own controller DLL without modifying the Wine prefix.
 	bundled64Dir = buildRoot / "bundled64"
+	bundled32Dir = buildRoot / "bundled32"
 	bundled64Dir.mkdir()
+	bundled32Dir.mkdir()
 	shutil.copy2(ctlr_64, bundled64Dir / ctlr_64.name)
 	shutil.copy2(wineBin / "nvdaControllerClient64.dll", bundled64Dir / "nvdaControllerClient64.dll")
+	shutil.copy2(ctlr_32, bundled32Dir / ctlr_32.name)
+	shutil.copy2(wineBin / "nvdaControllerClient32.dll", bundled32Dir / "nvdaControllerClient32.dll")
 	assert (wineRoot / "bin64" / "nvdaControllerClient.dll").is_file()
 	assert (wineRoot / "bin32" / "nvdaControllerClient.dll").is_file()
 
@@ -638,6 +642,7 @@ def seamlessApps(tmp_path_factory: pytest.TempPathFactory) -> SeamlessApps:
 		sentinel_64=sentinel_64,
 		sentinel_32=sentinel_32,
 		bundled_64_dir=bundled64Dir,
+		bundled_32_dir=bundled32Dir,
 	)
 
 
@@ -1220,6 +1225,82 @@ def test_setupWineIdempotencyAndServiceAutoStart(
 # ---------------------------------------------------------------------------
 # Custom WINELOADER & pressure-vessel Container Simulation
 # ---------------------------------------------------------------------------
+def test_bottlesFlatpakSetupWithSandboxOnlyRunner(tmp_path: Path) -> None:
+	"""Run real Wine behind a stand-in Flatpak launcher. Neither runner works on the host."""
+	home = tmp_path / "home"
+	data = home / ".var/app/com.usebottles.bottles/data/bottles"
+	prefix = data / "bottles" / "Test bottle"
+	binDir = data / "runners" / "Test runner" / "bin"
+	binDir.mkdir(parents=True)
+	prefix.mkdir(parents=True)
+	bridge = tmp_path / "wine-bridge.json"
+	bridge.write_text("{}")
+	env = {
+		**WINE_ENV_DEFAULTS,
+		"HOME": str(home),
+		"XDG_STATE_HOME": str(tmp_path / "state"),
+		"LINDA_WINE_BRIDGE_INFO": str(bridge),
+		"PATH": f"{tmp_path}:{os.environ['PATH']}",
+	}
+	for name in ("wine", "wineserver"):
+		loader = binDir / name
+		loader.write_text(
+			"#!/bin/sh\n"
+			'[ "$FLATPAK_ID" = com.usebottles.bottles ] || exit 99\n'
+			"unset WINELOADER WINESERVER\n"
+			f'exec {name} "$@"\n',
+		)
+		loader.chmod(0o755)
+	flatpak = tmp_path / "flatpak"
+	flatpak.write_text(
+		r"""#!/usr/bin/env python3
+import os
+import sys
+from pathlib import Path
+
+args = sys.argv[1:]
+assert args.pop(0) == "run"
+command = None
+for name in ("WINEPREFIX", "WINELOADER", "WINESERVER"):
+	os.environ.pop(name, None)
+while args[0].startswith("--"):
+	option = args.pop(0)
+	if option.startswith("--env="):
+		key, value = option[6:].split("=", 1)
+		os.environ[key] = value
+	else:
+		assert option.startswith("--command=")
+		command = option[10:]
+os.environ["FLATPAK_ID"] = args.pop(0)
+if "regedit" in args:
+	# The sandbox sees the prefix, but not the host's /tmp.
+	reg = args[-1]
+	assert reg.startswith("C:\\")
+	assert (Path(os.environ["WINEPREFIX"]) / "drive_c" / reg[3:]).is_file()
+os.execvp(command, [command, *args])
+""",
+	)
+	flatpak.chmod(0o755)
+	options = ["--wine-prefix", str(prefix), "--wine-loader", str(binDir / "wine"), "--json"]
+	try:
+		setup = _runCli(["--setup-wine", *options], env=env, timeout=180)
+		assert setup.returncode == 0, (setup.stdout, setup.stderr)
+		assert json.loads(setup.stdout)["servicesUpdated"]
+		systemReg = prefix / "system.reg"
+		assert "LindaWineBridge" in systemReg.read_text()
+		assert (prefix / "drive_c/ProgramData/Linda/wine-bridge.json").read_bytes() == bridge.read_bytes()
+		repeat = _runCli(["--setup-wine", *options], env=env)
+		assert repeat.returncode == 0, (repeat.stdout, repeat.stderr)
+		assert not json.loads(repeat.stdout)["servicesUpdated"]
+		remove = _runCli(["--unsetup-wine", *options], env=env)
+		assert remove.returncode == 0, (remove.stdout, remove.stderr)
+		assert json.loads(remove.stdout)["removedServices"]
+		assert "LindaWineBridge" not in systemReg.read_text()
+		assert not list((prefix / "drive_c").glob("linda-wine-*.reg"))
+	finally:
+		_killWineserver(prefix, env)
+
+
 def test_customRunnerAndPressureVesselContainerSimulation(
 	tmp_path: Path,
 	seamlessApps: SeamlessApps,
@@ -1719,6 +1800,83 @@ def test_win32PrefixArchDetectionRaceAndSelfHeal(tmp_path: Path) -> None:
 	assert not (syswow64 / "nvdaControllerClient32.dll").exists()
 	assert thirdParty.read_bytes() == b"not-linda"
 	assert syswow64.is_dir()
+
+
+def test_protonDiscoveryFollowsGameLifetime(tmp_path: Path) -> None:
+	"""Steam wrappers and the Wine desktop may outlive the game, including after a failed launch."""
+	_ensureSourceOnPath()
+	from unittest import mock
+
+	from linuxPlatform.wine import discovery
+
+	prefix = tmp_path / "pfx"
+	prefix.mkdir()
+	(prefix / "system.reg").write_text("#arch=win64\n", encoding="utf-8")
+	server = mock.MagicMock(infoPath=str(tmp_path / "wine-bridge.json"))
+	disc = discovery.WinePrefixDiscovery(server)
+	env = {"STEAM_COMPAT_DATA_PATH": str(tmp_path), "WINELOADER": sys.executable}
+	game = r"Z:\games\BladeAndSorcery.exe"
+	entries = []
+
+	def addProcess(comm: str, *args: str) -> None:
+		cmdline = list(args) or [comm]
+		entries.append(
+			discovery._ProcEntry(
+				pid=61000 + len(entries),
+				comm=comm,
+				exe=sys.executable,
+				cmdline=cmdline,
+				env=env,
+				isWineserver=comm == "wineserver",
+				lindaExe=discovery._extractLindaExe(cmdline, comm),
+				mntNs=disc._selfMntNs,
+			)
+		)
+
+	addProcess("python3", "python3", "proton", "waitforexitandrun", game)
+	addProcess("wineserver")
+	addProcess("services.exe")
+	addProcess("winedevice.exe")
+	addProcess("steam.exe", r"C:\windows\system32\steam.exe", game)
+	addProcess("start.exe", "start.exe", "/wait", game)
+	addProcess("explorer.exe")
+	addProcess("wineboot.exe")
+	bridge, host = mock.MagicMock(pid=62000), mock.MagicMock(pid=62001)
+	bridge.poll.return_value = host.poll.return_value = None
+	with (
+		mock.patch.object(disc, "_scanProc", return_value=entries),
+		mock.patch.object(discovery, "_liveWineServerSocketStats", return_value=(set(), {})),
+		mock.patch.object(discovery, "_activeWindowPid", return_value=None),
+		mock.patch.object(discovery.paths, "resolveWineAssets"),
+		mock.patch.object(disc, "_stageControllerDlls"),
+		mock.patch.object(discovery.subprocess, "Popen", side_effect=[bridge, host]) as spawn,
+		mock.patch.object(disc, "_terminateProc") as terminate,
+		mock.patch.object(discovery, "time") as clock,
+	):
+		clock.monotonic.return_value = 10.0
+		disc.scanOnce()
+		spawn.assert_not_called()
+		addProcess("setup.exe")
+		disc.scanOnce()
+		spawn.assert_not_called()
+		entries.pop()
+		entries.pop()  # wineboot exits, but no game has started yet.
+		disc.scanOnce()
+		spawn.assert_not_called()
+
+		addProcess("BladeAndSorcery", game)  # Linux truncates comm to 15 bytes.
+		disc.scanOnce()
+		assert spawn.call_count == 2
+		entries.pop()
+		addProcess("start.exe", "start.exe", "/exec", r"Z:\linda_ncalrpc_host64.exe", "--stdin-eof")
+		disc.scanOnce()
+		terminate.assert_not_called()
+		clock.monotonic.return_value += discovery.IDLE_CLEANUP_GRACE
+		disc.scanOnce()
+		assert [call.args[0] for call in terminate.call_args_list] == [host, bridge]
+		assert not disc._managed
+		disc.scanOnce()
+		assert spawn.call_count == 2
 
 
 def test_protonServicesAndSetupWineExitWineserverCleanly(
