@@ -10,6 +10,16 @@ If you hear nothing, check which launcher you use.
 * [Bottles installed through Flatpak](#bottles-installed-through-flatpak) can use its own Wine installation.
 * For [Wine, Lutris, Heroic or another runner](#set-up-a-wine-prefix), check that Linda has the correct prefix and Wine executable.
 
+## Set up a prefix from the Tools menu
+
+1. Close the Windows applications in the prefix. Open Linda's menu with **Linda+N** and choose **Tools → Wine prefix setup**. This command appears when your build includes the Wine bridge.
+2. Use the arrow keys to select a prefix. Linda reads its name, launcher, architecture and setup status. Choose **Browse** if it's missing. Select the folder containing `system.reg` and `drive_c`.
+3. Tab to **Details** to review the paths. Use **Choose loader** if the Wine executable is missing or belongs to a different runner. For a Flatpak bottle, choose the executable under the bottle's `runners` directory.
+4. If the application provides its own Controller Client, you can uncheck **Install missing NVDA Controller Client DLLs** for that prefix. This leaves existing libraries in place.
+5. Choose **Set up selected** and check the paths before confirming. **Set up all** lists every detected prefix and skips ones without a loader. Wait for the completion message, then start the application from its usual launcher.
+
+Use **Refresh** to scan again. To undo a setup, select the prefix and choose **Remove setup**. This removes Linda's services and files and keeps the prefix and its applications.
+
 ## Steam and Proton
 
 Wait for the game itself to start. Linda ignores Steam launchers waiting for a game to exit and Wine services left running after it closes.
@@ -44,16 +54,14 @@ Start the game again from Steam. To remove the setup, use the same paths with `-
 
 ## Bottles installed through Flatpak
 
-Close the Windows applications in the bottle before setup. Use the bottle and runner names from Bottles in place of `My Bottle` and `soda-11.0-10`.
+Close the Windows applications in the bottle before setup. Replace `My Bottle` with your bottle's folder name. Linda looks up the runner in `bottle.yml`.
 
 ```sh
 data="$HOME/.var/app/com.usebottles.bottles/data/bottles"
-linda --setup-wine \
-  --wine-prefix "$data/bottles/My Bottle" \
-  --wine-loader "$data/runners/soda-11.0-10/bin/wine"
+linda --setup-wine --wine-prefix "$data/bottles/My Bottle"
 ```
 
-With both paths in these directories, Linda runs the selected Wine loader and its matching wineserver inside the Bottles Flatpak. You do not need a separate system Wine installation. Linda mirrors its bridge information into the bottle's `C:\ProgramData\Linda` directory without changing Flatpak permissions.
+If the runner isn't detected, add `--wine-loader "$data/runners/soda-11.0-10/bin/wine"`, replacing `soda-11.0-10` with your runner's name. With both paths in these directories, Linda runs the selected Wine loader and its matching wineserver inside the Bottles Flatpak. You do not need a separate system Wine installation. Linda mirrors its bridge information into the bottle's `C:\ProgramData\Linda` directory without changing Flatpak permissions.
 
 Start the application again from Bottles. To remove the setup, use the same paths with `--unsetup-wine`.
 
@@ -75,10 +83,13 @@ linda --unsetup-wine "$HOME/.wine"
 
 For other prefixes, use `--wine-prefix` and pass the matching runner's Wine executable with `--wine-loader`, as in the [Bottles example](#bottles-installed-through-flatpak). Use the same paths for removal. Without an explicit prefix, Linda checks `$STEAM_COMPAT_DATA_PATH/pfx`, then `$WINEPREFIX` and finally `~/.wine`.
 
-Setup runs without a display and leaves a running Linda instance alone. It initializes a new prefix with `wineboot --init` if needed. You can repeat setup to refresh the files. Use `--no-shims` to skip installing Controller Client DLLs, `--no-services` to skip registering Windows services or `--json` to print machine-readable results.
+Setup runs without a display and leaves a running Linda instance alone. It initializes a new prefix with `wineboot --init` if needed. You can repeat setup to refresh the files. Use `--no-services` to skip registering Windows services or `--json` to print machine-readable results.
+
+If a game ships its own Controller Client, add `--no-shims` to `--setup-wine` to skip installing Linda's Controller Client DLLs. Automatic discovery and `--wine-exec` respect that choice for this prefix. Existing files stay in place. To enable installation again, repeat setup without `--no-shims`.
 
 ## Troubleshooting
 
+* **A Wine setup window opens without a focused button.** When the bridge is connected, Linda reads the active dialog and you can use object navigation to review its text, progress bar and buttons. A window that closes before Wine can start the bridge may still be silent.
 * **The game speaks but Linda can't read its controls.** A game can send messages to Linda without exposing controls to accessibility tools. A pure `win32` prefix supports the 32-bit Controller Client only. The full accessibility bridge needs a 64-bit prefix with WoW64.
 * **Linda cannot find the Wine binaries.** Check that your package includes the Wine bridge. For a build from source, see the [developer reference](#developer-reference).
 * **The log mentions an isolated mount namespace.** Use the [Steam launch option](#steam-and-proton) or [set up the prefix](#set-up-a-wine-prefix) to let the application connect from inside its container.
@@ -101,7 +112,7 @@ Linda uses Windows helper programs without patching Wine. They connect to Linda 
 1. Linda looks for Wine processes owned by the current user in `/proc` and checks for live `/tmp/.wine-<uid>/server-*` sockets. It prioritizes the focused window.
 2. It identifies the Wine runner and prefix from the running processes, using `WINELOADER`, `WINESERVER`, `LD_LIBRARY_PATH`, `WINEPREFIX` or `STEAM_COMPAT_DATA_PATH/pfx`. It checks whether the prefix is `win64` or `win32`.
 3. It puts the matching `nvdaControllerClient64.dll`, `nvdaControllerClient32.dll` and `nvdaControllerClient.dll` files in the prefix's Windows system directories. It leaves third-party DLLs alone.
-4. Linda starts the helpers needed for the prefix unless they are already connected. On WoW64, `linda_wine_bridge64.exe` starts `linda_wine_helper32.exe` for 32-bit hooks. The Controller Client uses `linda_ncalrpc_host{64,32}.exe --stdin-eof`.
+4. Linda starts the helpers needed for the prefix unless they are already connected. On WoW64, `linda_wine_bridge64.exe` starts `linda_wine_helper32.exe` for 32-bit hooks. Under Proton the bridge and Controller Client host run as Wine system processes so they can exit with the game. With other Wine runners, the Controller Client host uses `--stdin-eof`.
 
 ### Services and containers
 

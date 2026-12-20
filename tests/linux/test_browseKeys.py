@@ -197,7 +197,10 @@ def test_browseAndFocusModeKeys(desktop: DesktopSession, tmp_path: Path):
 
 
 @pytest.mark.parametrize("browser", ["firefox", "chromium"])
-def test_headingAfterLeavingAnEditField(desktop: DesktopSession, tmp_path: Path, browser: str):
+@pytest.mark.parametrize("lateRelease", [False, True])
+def test_headingAfterLeavingAnEditField(
+	desktop: DesktopSession, tmp_path: Path, browser: str, lateRelease: bool
+):
 	"""A browse command after a manual switch must never type into the focused field (#223)."""
 	webSession.requireBrowseLibraries()
 	nvda = desktop.startNVDA(browseConfig(tmp_path))
@@ -230,14 +233,21 @@ def test_headingAfterLeavingAnEditField(desktop: DesktopSession, tmp_path: Path,
 		step(desktop, "ctrl+Home", "heading level 1 Welcome")
 		step(desktop, "e", "Your name edit…" if browser == "firefox" else "form Your name edit…")
 		step(desktop, "Return", "Focus mode")
+		field = desktopSession.findField("Usable page", "Your name")
+		text = desktopSession._atspi().Text
+		desktop.typeText("abc")
+		time.sleep(SETTLE)
+		assert text.get_text(field, 0, -1) == "abc"
+		if lateRelease:
+			# The other client still owns the shortcut when Linda switches modes.
+			step(desktop, "Insert+space", "Browse mode")
+			waitForCapture(nvda, "browse")
 	# The shortcut is free again. Check both the refused grab and the one with Shift that worked
 	# all along. Hearing the headings alone does not tell us whether the field also got the keys.
-	field = desktopSession.findField("Usable page", "Your name")
-	text = desktopSession._atspi().Text
-	desktop.typeText("abc")
-	time.sleep(SETTLE)
-	assert text.get_text(field, 0, -1) == "abc"
-	step(desktop, "Insert+space", "Browse mode")
+	if lateRelease:
+		time.sleep(0.8)
+	else:
+		step(desktop, "Insert+space", "Browse mode")
 	step(desktop, "h", "Contact heading level 2")
 	step(desktop, "shift+h", "News heading level 2")
 	assert text.get_text(field, 0, -1) == "abc"

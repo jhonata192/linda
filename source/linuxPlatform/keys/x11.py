@@ -421,6 +421,8 @@ CAPTURE_TIMEOUT = 0.1
 #: Seconds a press taken for one the X server will hold waits for it to be held; it is not when
 #: another program had the keyboard grabbed as the key went down, or when a key before it was replayed.
 CAPTURE_EXPIRY = 0.25
+#: A competing X client can release a document shortcut after the mode transition.
+CAPTURE_RETRY = 0.25
 #: What a grab was made for, which says what becomes of a press under it that NVDA does not answer in
 #: time: an NVDA key's, kept for NVDA, or browse mode's, replayed to the application.
 NVDA_GRAB, CAPTURE_GRAB = "nvda", "capture"
@@ -885,8 +887,8 @@ class X11KeySource:
 		self._modeSets: dict[str, dict[int, set[int]]] = {}
 		#: Key code: the modifier masks it is captured with now, the lock combinations among them.
 		self._captured: dict[int, set[int]] = {}
-		#: Whether the X server refused any of the document's grabs on this window.
-		self._captureIncomplete = False
+		#: When to retry document grabs refused on this window, if any.
+		self._captureRetryAt: float | None = None
 		#: The window the captured keys are grabbed on: the one with the keyboard focus.
 		self._captureWindow = None
 		#: Whether that window has the focus; the keys stay grabbed there while it has not, taking none.
@@ -2636,9 +2638,13 @@ class X11KeySource:
 		):
 			self._applyCapture(mode)
 		else:
-			if mode != self._captureMode and self._captureIncomplete:
-				# A shortcut another client held when the document took focus may now be free.
-				# Retry just the missing grabs on a mode switch, never on every watcher poll.
+			if (
+				window is not None
+				and self._captureRetryAt is not None
+				and (mode != self._captureMode or time.monotonic() >= self._captureRetryAt)
+			):
+				# Retry only missing combinations. Do this immediately on a mode switch
+				# and periodically while another client still holds the shortcut.
 				self._finishCaptureGrabs(self._queueCaptureGrabs(window, self._grabSet()))
 			self._captureMode = mode
 			self._logCapture(mode if window is not None else "off")
@@ -2870,7 +2876,7 @@ class X11KeySource:
 			if self._keysWindow is None or window.id != self._keysWindow.id:
 				window.change_attributes(event_mask=X.NoEventMask, onerror=gone)
 		self._captured = {}
-		self._captureIncomplete = False
+		self._captureRetryAt = None
 		self._captureFocused = False
 		self._dormantMode = None
 
@@ -2897,7 +2903,7 @@ class X11KeySource:
 				succeeded = set(mods) - failed
 				if succeeded:
 					self._captured.setdefault(keycode, set()).update(succeeded)
-		self._captureIncomplete = bool(refused)
+		self._captureRetryAt = time.monotonic() + CAPTURE_RETRY if refused else None
 		return refused
 
 	def _applyCapture(self, mode: CaptureMode) -> None:
