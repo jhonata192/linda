@@ -63,5 +63,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           sleep 5
-          gh workflow run linda-packages.yml
+          gh workflow run linda-packages.yml --repo ohackercego/linda
           echo "build de pacotes disparado"
