@@ -119,8 +119,8 @@ chmod +x "$APP/usr/bin/linda"
 
 # Entrada desktop e ícone: o .desktop do projeto não traz Icon= e o pacote
 # não instala ícone nenhum; o linuxdeploy exige Icon= no desktop file para
-# empacotar o AppImage. Corrige o desktop file da árvore e garante um ícone
-# na raiz do AppDir (convenção de AppImage).
+# empacotar o AppImage. O linuxdeploy procura o ícone apenas em
+# usr/share/pixmaps e usr/share/icons/hicolor/*/apps (não na raiz).
 TREE_DESKTOP="$APP/usr/share/applications/linda.desktop"
 grep -q '^Icon=' "$TREE_DESKTOP" || printf 'Icon=linda\n' >> "$TREE_DESKTOP"
 ICON=$(find "$APP/usr/share/icons" "$APP/usr/share/pixmaps" -iname 'linda*' -type f 2>/dev/null | head -1 || true)
@@ -139,9 +139,12 @@ d.arc([140, 55, 225, 201], start=-55, end=55, fill=cor, width=10)
 img.save(os.path.join(os.environ["APP"], "linda.png"))
 PYEOF
   ICON="$APP/linda.png"
+  # espalhe o ícone gerado pelos únicos lugares que o linuxdeploy varre
+  mkdir -p "$APP/usr/share/pixmaps" "$APP/usr/share/icons/hicolor/256x256/apps"
+  cp -f "$ICON" "$APP/usr/share/pixmaps/linda.png"
+  cp -f "$ICON" "$APP/usr/share/icons/hicolor/256x256/apps/linda.png"
 fi
-cp "$ICON" "$APP/$(basename "$ICON")" 2>/dev/null || true
-cp "$ICON" "$APP/.DirIcon"
+cp -f "$ICON" "$APP/.DirIcon"
 
 # Esquemas GSettings (o GTK os lê; compila se houver compilador disponível)
 if [ -d /usr/share/glib-2.0/schemas ]; then
