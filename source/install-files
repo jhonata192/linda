@@ -236,6 +236,7 @@ config/profileUpgrader.py
 config/registry.py
 contentRecog/__init__.py
 contentRecog/recogUi.py
+contentRecog/tesseractOcr.py
 controlTypes/__init__.py
 controlTypes/deprecatedAliases.py
 controlTypes/descriptionFrom.py
@@ -409,6 +410,7 @@ linuxPlatform/soundThemes/onj/start.wav
 linuxPlatform/speakService.py
 linuxPlatform/synthDriverPaths.py
 linuxPlatform/systemdNotify.py
+linuxPlatform/tesseract.py
 linuxPlatform/threads.py
 linuxPlatform/utf16.py
 linuxPlatform/vbufEngine.py

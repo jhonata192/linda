@@ -188,7 +188,9 @@ def test_installsTheLayoutAndNothingElse(installed: Installed):
 	assert not (installed.appDir / MATHCAT_TEST_LANGUAGE).exists()
 	for relative in (
 		"linda.py",
+		"contentRecog/tesseractOcr.py",
 		"linuxPlatform/installPaths.py",
+		"linuxPlatform/tesseract.py",
 		"cldr/pl.dic",
 		"locale/pl/symbols.dic",
 		"cldr/pt_PT.dic",
