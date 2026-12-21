@@ -97,6 +97,7 @@ export ESPEAK_DATA_PATH="\$_A/usr/lib/$MA/espeak-ng-data"
 export GI_TYPELIB_PATH="\$_A/usr/lib/$MA/girepository-1.0"
 export LD_LIBRARY_PATH="\$_A/usr/lib/$MA/linda/python:\$_A/usr/lib:\$_A/usr/lib/$MA\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
 export PYTHONPATH="\$LINDA_PRIVATE_MODULES_DIR"
+export PYTHONHOME="\$_A/usr"
 for _t in "\$_A/usr/lib/$MA/linda/python/louis/tables" "\$_A/usr/share/liblouis/tables"; do
   [ -d "\$_t" ] && export LINDA_LOUIS_TABLES_DIR="\$_t" && break
 done
