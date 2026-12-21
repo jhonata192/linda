@@ -59,6 +59,14 @@ fi
 mkdir -p "$APP/usr/lib/python3"
 cp -a /usr/lib/python3/dist-packages "$APP/usr/lib/python3/"
 
+# O wxPython traz módulos binários (.so) que o linuxdeploy não detecta
+# como dependências (são extensões C importadas dinamicamente). Copia o
+# pacote completo para o site-packages do Python dentro do AppDir para
+# garantir que o _core, _grid, etc. estejam presentes no runtime.
+if [ -d "/usr/lib/$MA/linda/python/wx" ]; then
+  cp -a "/usr/lib/$MA/linda/python/wx" "$APP/usr/lib/python3/dist-packages/"
+fi
+
 # Typelibs GI (pygobject), dados de voz do espeak-ng, tabelas liblouis e CLDR
 mkdir -p "$APP/usr/lib/$MA"
 cp -a "/usr/lib/$MA/girepository-1.0" "$APP/usr/lib/$MA/" 2>/dev/null || true
