@@ -2112,6 +2112,13 @@ This option is a checkbox that, when checked, tells NVDA to play sounds when it 
 If this option is enabled, NVDA will start automatically as soon as you sign in to Windows.
 This option is only available for installed copies of NVDA.
 
+##### Start Linda at the GNOME login screen {#GeneralSettingsStartAtGdm}
+
+This system-wide option is available in GNOME with an administrator-owned Linda installation.
+Changing it opens the GNOME authentication dialog.
+The login screen uses eSpeak NG and masks all editable input, including a username entered manually.
+Your personal Linda settings apply after signing in.
+
 ##### Use NVDA during sign-in (requires administrator privileges) {#GeneralSettingsStartOnLogOnScreen}
 
 If you sign in to Windows by providing a user name and password, then enabling this option will make NVDA start automatically at the sign-in screen when Windows starts.

@@ -1,5 +1,7 @@
 # Written by the Meson build: what this installation found and built, by the LINDA_ variable that
 # can name each instead. linuxPlatform.installSettings reads it.
+gdmHelper = @GDM_HELPER@
+
 values = {
 	"LINDA_DATA_DIRS": @DATA_DIR@,
 	"LINDA_DOC_DIR": @DOC_DIR@,
