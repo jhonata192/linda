@@ -636,6 +636,12 @@ class Client:
 	def characterCount(self, node: Node) -> int:
 		return call(node, Atspi.Text.get_character_count)
 
+	def attributeRun(self, node: Node, offset: int) -> tuple[dict[str, str], int, int]:
+		"""The attributes of node's text at offset that differ from its defaults, with the start and end of
+		the run of text that has them."""
+		attributes, start, end = call(node, Atspi.Text.get_attribute_run, offset, False)
+		return (dict(attributes or {}), start, end)
+
 	def caretOffset(self, node: Node) -> int:
 		return call(node, Atspi.Text.get_caret_offset)
 
