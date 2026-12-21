@@ -59,6 +59,12 @@ fi
 mkdir -p "$APP/usr/lib/python3"
 cp -a /usr/lib/python3/dist-packages "$APP/usr/lib/python3/"
 
+# Também espalha os pacotes Python para site-packages (onde o Python com
+# PYTHONHOME procura), para que o gi, wx e outras dependências sejam encontrados
+# exclusivamente dentro do AppDir e nunca do sistema host.
+mkdir -p "$APP/usr/lib/python3$PYV/site-packages"
+cp -a /usr/lib/python3/dist-packages "$APP/usr/lib/python3$PYV/site-packages/"
+
 # O wxPython traz módulos binários (.so) que o linuxdeploy não detecta
 # como dependências (são extensões C importadas dinamicamente). Copia o
 # pacote completo para o mesmo diretório dos outros módulos Python do
@@ -96,7 +102,8 @@ export LINDA_PWSINK_LIB="\$_A/usr/lib/$MA/linda/libpwsink.so"
 export ESPEAK_DATA_PATH="\$_A/usr/lib/$MA/espeak-ng-data"
 export GI_TYPELIB_PATH="\$_A/usr/lib/$MA/girepository-1.0"
 export LD_LIBRARY_PATH="\$_A/usr/lib/$MA/linda/python:\$_A/usr/lib:\$_A/usr/lib/$MA\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
-export PYTHONPATH="\$LINDA_PRIVATE_MODULES_DIR:\$_A/usr/lib/python3/dist-packages"
+export PYTHONPATH="\$LINDA_PRIVATE_MODULES_DIR"
+export PYTHONHOME="\$_A/usr"
 for _t in "\$_A/usr/lib/$MA/linda/python/louis/tables" "\$_A/usr/share/liblouis/tables"; do
   [ -d "\$_t" ] && export LINDA_LOUIS_TABLES_DIR="\$_t" && break
 done
