@@ -1,0 +1,47 @@
+name: Linda AppImage
+
+# AppImage universal do Linda: toma os pacotes .deb publicados (build do
+# Debian 13, nomes fixos na release "linda" de ohackercego/linda), instala-os
+# num container do Debian 13, monta o AppDir com o runtime Python e tudo o que
+# o leitor precisa, e empacota com linuxdeploy + appimagetool. Um teste de fumo
+# roda o AppImage com --help.
+#
+# O AppImage leva ICU, GTK, espeak-ng, liblouis, wxPython e etc. embutidos —
+# não depende das versões dessas bibliotecas na distribuição anfitriã. O piso
+# é o glibc do container de build (Debian 13: 2.41).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/appimage.yml
+      - packaging/appimage/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: appimage
+  cancel-in-progress: false
+
+jobs:
+  appimage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/share/swift || true
+          df -h /
+      - name: Build the AppImage inside Debian 13
+        run: |
+          mkdir -p dist
+          docker run --rm -v "$PWD:/src" -v "$PWD/dist:/out" debian:trixie \
+            bash /src/packaging/appimage/build-appimage.sh /out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linda-appimage
+          path: dist/*.AppImage
+          if-no-files-found: error
