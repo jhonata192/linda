@@ -117,13 +117,31 @@ chmod +x "$APP/AppRun"
 } > "$APP/usr/bin/linda"
 chmod +x "$APP/usr/bin/linda"
 
-# Entrada desktop e ícone na raiz do AppDir (convenção de AppImage)
-cp "$APP/usr/share/applications/linda.desktop" "$APP/"
+# Entrada desktop e ícone: o .desktop do projeto não traz Icon= e o pacote
+# não instala ícone nenhum; o linuxdeploy exige Icon= no desktop file para
+# empacotar o AppImage. Corrige o desktop file da árvore e garante um ícone
+# na raiz do AppDir (convenção de AppImage).
+TREE_DESKTOP="$APP/usr/share/applications/linda.desktop"
+grep -q '^Icon=' "$TREE_DESKTOP" || printf 'Icon=linda\n' >> "$TREE_DESKTOP"
 ICON=$(find "$APP/usr/share/icons" "$APP/usr/share/pixmaps" -iname 'linda*' -type f 2>/dev/null | head -1 || true)
-if [ -n "$ICON" ]; then
-  cp "$ICON" "$APP/$(basename "$ICON")"
-  cp "$ICON" "$APP/.DirIcon"
+if [ -z "$ICON" ]; then
+  log "o pacote não traz ícone — gerando um simples com PIL"
+  APP="$APP" "$PYBIN" - <<'PYEOF'
+import os
+from PIL import Image, ImageDraw
+img = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+d = ImageDraw.Draw(img)
+d.rounded_rectangle([8, 8, 248, 248], radius=48, fill=(26, 35, 50, 255))
+cor = (127, 180, 232, 255)
+d.polygon([(70, 100), (100, 100), (135, 65), (135, 191), (100, 156), (70, 156)], fill=cor)
+d.arc([120, 80, 190, 176], start=-55, end=55, fill=cor, width=10)
+d.arc([140, 55, 225, 201], start=-55, end=55, fill=cor, width=10)
+img.save(os.path.join(os.environ["APP"], "linda.png"))
+PYEOF
+  ICON="$APP/linda.png"
 fi
+cp "$ICON" "$APP/$(basename "$ICON")" 2>/dev/null || true
+cp "$ICON" "$APP/.DirIcon"
 
 # Esquemas GSettings (o GTK os lê; compila se houver compilador disponível)
 if [ -d /usr/share/glib-2.0/schemas ]; then
@@ -140,7 +158,7 @@ curl -fsSL -o /tmp/linuxdeploy \
 curl -fsSL -o /tmp/appimagetool \
   https://github.com/AppImage/appimagetool/releases/latest/download/appimagetool-x86_64.AppImage
 chmod +x /tmp/linuxdeploy /tmp/appimagetool
-/tmp/linuxdeploy --appimage-extract-and-run --appdir "$APP"
+/tmp/linuxdeploy --appimage-extract-and-run --appdir "$APP" --desktop-file "$TREE_DESKTOP"
 
 VER=$(dpkg-query -W -f='${Version}' linda)
 log "gerando o AppImage (Linda-$VER-x86_64.AppImage)"
