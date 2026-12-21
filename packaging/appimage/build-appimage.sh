@@ -61,10 +61,11 @@ cp -a /usr/lib/python3/dist-packages "$APP/usr/lib/python3/"
 
 # O wxPython traz módulos binários (.so) que o linuxdeploy não detecta
 # como dependências (são extensões C importadas dinamicamente). Copia o
-# pacote completo para o site-packages do Python dentro do AppDir para
-# garantir que o _core, _grid, etc. estejam presentes no runtime.
+# pacote completo para o mesmo diretório dos outros módulos Python do
+# linda dentro do AppDir, para que o Python os encontre no runtime.
 if [ -d "/usr/lib/$MA/linda/python/wx" ]; then
-  cp -a "/usr/lib/$MA/linda/python/wx" "$APP/usr/lib/python3/dist-packages/"
+  mkdir -p "$APP/usr/lib/$MA/linda/python"
+  cp -a "/usr/lib/$MA/linda/python/wx" "$APP/usr/lib/$MA/linda/python/"
 fi
 
 # Typelibs GI (pygobject), dados de voz do espeak-ng, tabelas liblouis e CLDR
@@ -110,7 +111,7 @@ cat > "$APP/AppRun" <<RUNEOF
 SELF=\$(readlink -f "\$0")
 APPDIR=\$(dirname "\$SELF")
 . "\$APPDIR/usr/lib/linda/appimage-env.sh" "\$APPDIR"
-exec "\$APPDIR$PYBIN" -I -B "\$APPDIR/usr/share/linda/linda.py" "\$@"
+exec "\$APPDIR$PYBIN" -Bs "\$APPDIR/usr/share/linda/linda.py" "\$@"
 RUNEOF
 chmod +x "$APP/AppRun"
 
